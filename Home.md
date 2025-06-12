@@ -1,285 +1,224 @@
-# Syndeos Project Roadmap
+# Syndeos Development Roadmap
 
-## Overview
+## Current Status Overview
+✅ **Completed Core Infrastructure**
+- Tauri v2 application setup with Rust backend
+- React 19 frontend with Tailwind v4 and Shadcn/UI
+- SQLite database with migrations system
+- SSH key management (generation, storage, authentication)
+- Basic server CRUD operations
+- Settings management system
+- Theme system (light/dark/system)
+- Server connection handling (SSH key + password fallback)
 
-Syndeos is a powerful desktop application for managing VPS servers across various cloud platforms. Built with Tauri v2, Rust, React 19, and Tailwind CSS v4, it provides a cohesive interface for server management tasks that functions offline and securely.
+## Phase 1: Core Server Management (In Progress)
+**Priority: High | Timeline: 2-3 weeks**
 
-This roadmap outlines the development plan for upcoming features, improvements, and releases.
+### 1.1 Enhanced Server Operations
+- [ ] **Server Health Monitoring**
+  - System resource monitoring (CPU, RAM, Disk, Network)
+  - Service status checking (Nginx, Apache, MySQL, etc.)
+  - Real-time status updates in dashboard
+  
+- [ ] **Command Execution Interface**
+  - Terminal/console component for direct command execution
+  - Command history and favorites
+  - Batch command execution
+  
+- [ ] **File Management**
+  - Basic file browser for server directories
+  - File upload/download capabilities
+  - Text file editing (configs, logs)
 
-## Project Status (Phase 1 - Core Infrastructure)
+### 1.2 Server Dashboard Improvements
+- [ ] **Real-time Metrics Display**
+  - CPU/Memory usage charts (using Recharts)
+  - Disk space visualization
+  - Network traffic monitoring
+  
+- [ ] **Service Management**
+  - Start/stop/restart services
+  - Service configuration editing
+  - Log file viewing
 
-✅ **Completed**
-- Tauri v2 application scaffold
-- SQLite database integration with Rust backend
-- Basic UI components using Shadcn/UI
-- SSH key management functionality (list, add, generate, delete)
-- Page routing and navigation system
-- Application settings storage
+## Phase 2: Web Server & Application Management
+**Priority: High | Timeline: 3-4 weeks**
 
-🔄 **In Progress**
-- Server connection management
-- User authentication flow
-- Server dashboard UI
+### 2.1 Web Server Configuration
+- [ ] **Nginx Management**
+  - Site configuration creation/editing
+  - SSL certificate management (Let's Encrypt integration)
+  - Virtual host management
+  
+- [ ] **Apache Management** (Alternative to Nginx)
+  - Virtual host configuration
+  - .htaccess management
+  - Module management
 
-## Phase 2 - Server Management (Q2-Q3 2025)
-
-### Server Connection & Management
-- [ ] **Server Connection Pool**
-  - SSH connection pool management system
-  - Connection retention and recycling
-  - Auto-reconnect mechanisms
-  - Connection health monitoring
-
-- [ ] **Server List View**
-  - Filter by provider, status, and tags
-  - Search functionality
-  - Server health indicators
-  - Last connection status
-  - Display key metrics (CPU, memory, disk usage)
-
-- [ ] **Server Provisioning**
-  - Server creation templates
-  - Integration with DigitalOcean, Linode, AWS, etc. APIs
-  - Automated setup scripts
-  - Post-setup validation
-
-- [ ] **Server Details Page**
-  - Resource monitoring (real-time where possible)
-  - Process management
-  - Service status
-  - Log viewer
-  - File browser
-
-### Global Settings Enhancements
-- [ ] **Appearance Settings**
-  - Light/dark theme toggle
-  - Custom color schemes
-  - UI density options
-
-- [ ] **Connection Settings**
-  - Default connection timeouts
-  - Retry policies
-  - Authentication preferences
-  - Proxy settings
-
-- [ ] **Security Settings**
-  - Application encryption
-  - Credential storage
-  - Authentication requirements
-  - Password policies
-
-- [ ] **Notification Settings**
-  - Alert types and importance levels
-  - Delivery methods
-  - Scheduling options
-  - Custom notification rules
-
-## Phase 3 - Web Server Management (Q3-Q4 2025)
-
-### Web Server Tools
-- [ ] **Nginx/Apache Management**
-  - Visual site configuration
-  - Virtual host setup
-  - SSL certificate management
-  - Rewrites and redirects management
-  - Configuration testing
-
+### 2.2 PHP Environment Management
 - [ ] **PHP Version Management**
-  - Install/uninstall multiple PHP versions
-  - Switch between PHP versions per site
-  - PHP module management
-  - php.ini editor with validation
+  - Install/switch between PHP versions (7.4, 8.0, 8.1, 8.2, 8.3)
+  - PHP-FPM configuration
+  - Extension management
+  
+- [ ] **Composer Integration**
+  - Global Composer management
+  - Project-specific dependency management
 
-- [ ] **Let's Encrypt Integration**
-  - Automated certificate generation
-  - Certificate renewal management
-  - Domain validation
-  - Multi-domain certificate support
+### 2.3 Application Deployment
+- [ ] **Laravel Project Management**
+  - Laravel project deployment wizard
+  - Environment configuration
+  - Artisan command execution
+  
+- [ ] **Git Integration**
+  - Repository cloning/pulling
+  - Branch management
+  - Deployment hooks
 
-### Database Management
+## Phase 3: Database Management
+**Priority: High | Timeline: 2-3 weeks**
+
+### 3.1 Database Server Management
 - [ ] **MySQL/MariaDB Management**
   - Database creation/deletion
-  - User management
-  - Backup and restore
-  - Performance tuning
-  - Query execution
-
+  - User management and permissions
+  - Backup/restore operations
+  
 - [ ] **PostgreSQL Support**
-  - Database administration
-  - Role management
-  - Performance monitoring
-  - Backup strategies
+  - Database operations
+  - User and role management
+  
+### 3.2 Database Tools
+- [ ] **Query Interface**
+  - Simple SQL query execution
+  - Database schema viewer
+  - Table data browser
+  
+- [ ] **Backup Automation**
+  - Scheduled database backups
+  - Backup retention policies
+  - One-click restore functionality
 
-## Phase 4 - Deployment Tools (Q4 2025 - Q1 2026)
+## Phase 4: Security & Monitoring
+**Priority: Medium | Timeline: 2-3 weeks**
 
-### Application Deployment
-- [ ] **Deployment Pipelines**
-  - Configure deployment workflows
-  - Source control integration (Git)
-  - Rollback capabilities
-  - Deployment history
+### 4.1 Security Hardening
+- [ ] **Firewall Management**
+  - UFW/iptables configuration
+  - Port management
+  - Security rule templates
+  
+- [ ] **User Management**
+  - System user creation/management
+  - SSH access control
+  - Sudo privileges management
 
-- [ ] **Zero-Downtime Deployment**
-  - Blue/green deployment
-  - Canary releases
-  - Health checks
-  - Automatic rollback
-
-### Continuous Monitoring
-- [ ] **Resource Monitoring**
-  - CPU, memory, disk usage
-  - Network traffic analysis
-  - Process monitoring
+### 4.2 Monitoring & Alerts
+- [ ] **Log Management**
+  - Centralized log viewing
+  - Log rotation configuration
+  - Error highlighting and filtering
+  
+- [ ] **Alert System**
+  - Email/notification alerts for critical events
   - Custom alert thresholds
+  - Alert history and management
 
-- [ ] **Service Monitoring**
-  - HTTP endpoint monitoring
-  - Service health checks
-  - Uptime tracking
-  - Performance metrics
+## Phase 5: Advanced Features
+**Priority: Medium | Timeline: 3-4 weeks**
 
-### Backup Systems
-- [ ] **Automated Backups**
-  - Scheduled backups
-  - Incremental backup support
-  - Backup verification
-  - Offsite backup options
-
-- [ ] **Disaster Recovery**
-  - One-click restore
-  - Point-in-time recovery
-  - Backup rotation policies
-  - Recovery testing
-
-## Phase 5 - Advanced Features (Q1-Q2 2026)
-
-### Multi-Server Management
+### 5.1 Container Management
+- [ ] **Docker Integration**
+  - Container lifecycle management
+  - Docker Compose support
+  - Image management
+  
+### 5.2 Load Balancing & Scaling
 - [ ] **Server Groups**
-  - Logical grouping of servers
-  - Batch operations
-  - Group-based policies
-  - Aggregate metrics
+  - Multi-server management
+  - Load balancer configuration
+  - Health checks across server groups
 
-- [ ] **Load Balancer Management**
-  - Configuration interface
-  - Health check setup
-  - SSL termination
-  - Rule management
+### 5.3 Backup & Recovery
+- [ ] **Full Server Backups**
+  - System-wide backup creation
+  - Incremental backup support
+  - Disaster recovery planning
 
-### Collaboration Features
-- [ ] **Team Management**
-  - User accounts with roles and permissions
-  - Access controls for servers and features
-  - Activity logging
-  - Session management
+## Phase 6: User Experience & Polish
+**Priority: Low | Timeline: 2-3 weeks**
 
-- [ ] **Audit Logging**
-  - Comprehensive audit trail
-  - Filtering and search
-  - Export capabilities
-  - Compliance reporting
+### 6.1 UI/UX Improvements
+- [ ] **Enhanced Dashboard**
+  - Customizable widget system
+  - Drag-and-drop dashboard layout
+  - Data export capabilities
+  
+- [ ] **Mobile Responsiveness**
+  - Tablet/mobile optimizations
+  - Touch-friendly interfaces
 
-### Performance Optimization
-- [ ] **Server Optimization Tools**
-  - Performance analysis
-  - Bottleneck identification
-  - Tuning recommendations
-  - Resource allocation advice
+### 6.2 Documentation & Help
+- [ ] **In-app Documentation**
+  - Context-sensitive help
+  - Video tutorials integration
+  - Troubleshooting guides
 
-- [ ] **Caching Systems**
-  - Redis/Memcached management
-  - Cache statistics
-  - Invalidation tools
-  - Configuration templates
+## Technical Debt & Architecture Improvements
 
-## Technical Debt & Improvements
+### Code Organization (Ongoing)
+- [ ] **Rust Backend Structure**
+  - Implement proper service layer pattern
+  - Add comprehensive error handling
+  - Create reusable SSH session management
+  
+- [ ] **Frontend Architecture**
+  - Implement proper state management patterns
+  - Add comprehensive error boundaries
+  - Optimize component re-rendering
 
-### Code Quality
-- [ ] **Test Coverage**
-  - Unit tests for Rust backend
-  - Integration tests for Tauri commands
-  - UI component tests
-  - E2E testing
+### Testing Strategy
+- [ ] **Backend Testing**
+  - Unit tests for service layer
+  - Integration tests for database operations
+  - SSH connection testing
+  
+- [ ] **Frontend Testing**
+  - Component testing with React Testing Library
+  - E2E testing with Playwright
+  - Accessibility testing
 
-- [ ] **Code Refactoring**
-  - Improve MVC architecture implementation
-  - Refine state management approach
-  - Optimize database queries
-  - Standardize error handling
-
-### Security Enhancements
-- [ ] **Security Audit**
-  - Dependency vulnerability scanning
-  - Code security review
-  - Encryption implementation audit
-  - Authentication flow verification
-
-- [ ] **Credential Management Improvements**
-  - Securely store server credentials
-  - Use system keychain where available
-  - Implement credential rotation
-  - Support for SSH key agents
-
-### Performance Optimization
-- [ ] **Application Performance**
-  - Startup time optimization
-  - Memory usage improvements
-  - Lazy loading of non-critical features
+### Performance Optimizations
+- [ ] **Connection Management**
+  - SSH connection pooling
+  - Persistent connections for frequent operations
   - Background task management
+  
+- [ ] **Data Caching**
+  - Server status caching
+  - Configuration caching
+  - Optimistic UI updates
 
-## Release Strategy
+## Development Recommendations
 
-### Release Cadence
-- **Alpha Releases**: Monthly developer preview builds
-- **Beta Releases**: Quarterly feature-complete builds
-- **Stable Releases**: Bi-annual stable versions
-- **Patch Releases**: As needed for critical bugs and security fixes
+### For Your Laravel/PHP Background:
+1. **MVC Pattern Implementation**: Your current structure follows MVC well - consider creating more specific service classes in Rust for different server operations (similar to Laravel Service classes)
 
-### Version Milestones
-- **v1.0** (Q3 2025): Core server management, SSH key management, basic settings
-- **v1.5** (Q1 2026): Web server management, database administration
-- **v2.0** (Q3 2026): Deployment tools, monitoring systems, backup management
-- **v2.5** (Q1 2027): Multi-server orchestration, team collaboration features
+2. **Validation Layer**: Add comprehensive input validation using Rust's type system (similar to Laravel Form Requests)
 
-## Development Guidelines
+3. **Queue System**: Implement background job processing for long-running server operations (similar to Laravel Queues)
 
-### Architecture Principles
-- Adhere to MVC architecture patterns where appropriate
-- Maintain clear separation between Rust backend and React frontend
-- Utilize TypeScript interfaces that mirror Rust models
-- Implement proper error handling and recovery mechanisms
-- Ensure offline-first functionality with graceful degradation
+### Next Immediate Steps:
+1. **Complete Server Health Monitoring** - This builds on your existing SSH connection system
+2. **Enhance the Dashboard Tab** - Add real-time metrics using your existing command execution infrastructure
+3. **Implement File Management** - Create a basic file browser using SSH file operations
 
-### Code Standards
-- Follow Rust and TypeScript best practices
-- Document all public APIs and interfaces
-- Maintain comprehensive test coverage
-- Utilize static analysis tools for code quality
-- Regular security reviews and dependency updates
+### Architecture Suggestions:
+1. **Create Domain-Specific Services**: Split your server service into smaller, focused services (WebServerService, DatabaseService, etc.)
+2. **Add Command Pattern**: For server operations that can be queued and executed later
+3. **Implement Repository Pattern**: For data access layers (similar to Laravel Repositories)
 
-### UI/UX Principles
-- Consistent use of Shadcn/UI components
-- Responsive design for various screen sizes
-- Clear visual hierarchy and feedback
-- Accessibility compliance
-- Intuitive workflow patterns
+## Estimated Timeline: 12-16 weeks total
 
-## Contributing
-
-Development tasks will be tracked in GitHub issues and organized into projects aligned with this roadmap. Community contributions are welcome, particularly in the following areas:
-
-- Bug fixes and issue reporting
-- Documentation improvements
-- Localization/translation
-- Testing on different platforms and environments
-- Feature suggestions aligned with the roadmap
-
-## Feedback & Adjustments
-
-This roadmap represents the current development plan but may be adjusted based on:
-- User feedback and feature requests
-- Technical constraints discovered during implementation
-- Evolving best practices in server management
-- Changes in the ecosystem of supported platforms and services
-
-Feedback on the roadmap is welcome via GitHub issues or discussions.
+This roadmap prioritizes features that leverage your existing infrastructure while building toward a comprehensive server management solution. The modular approach allows for incremental development and testing, similar to how you'd build features in a Laravel application.
